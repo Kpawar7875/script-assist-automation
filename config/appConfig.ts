@@ -1,3 +1,4 @@
+
 type ApplicationName = 'sauce' | 'second';
 
 const applications = {
@@ -12,7 +13,11 @@ const applications = {
   },
 };
 
+const appName = process.env.APP_NAME || 'sauce';
+
+if (!(appName in applications)) {
+  throw new Error(`Invalid application name: ${appName}`);
+}
+
 export const appConfig =
-  applications[
-    (process.env.APP_NAME as ApplicationName) || 'sauce'
-  ];
+  applications[appName as ApplicationName];
