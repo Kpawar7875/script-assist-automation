@@ -1,14 +1,34 @@
 
-"scripts": {
-  "test": "playwright test",
-  "test:ui": "playwright test --project=sauce --project=second",
-  "test:sauce": "playwright test --project=sauce",
-  "test:second": "playwright test --project=second",
-  "test:api": "playwright test --project=api",
-  "test:headed": "playwright test --project=sauce --project=second --headed",
-  "test:debug": "playwright test --debug",
-  "test:report": "playwright show-report",
-  "typecheck": "tsc --noEmit",
-  "format": "prettier --write .",
-  "format:check": "prettier --check ."
+{
+  "name": "script-assist-automation",
+  "version": "1.0.0",
+  "description": "Playwright automation framework using TypeScript for UI and API testing",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "test:headed": "playwright test --project=ui --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write ."
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "automation",
+    "api-testing"
+  ],
+  "author": "Kiran Pawar",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "prettier": "^3.6.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  }
 }
