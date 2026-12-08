@@ -1,3 +1,4 @@
+
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/second/LoginPage';
 
@@ -24,6 +25,7 @@ test.describe('The Internet - Login Tests', () => {
 
   test('TC_SECOND_003 - Invalid password', async () => {
     await login.login('tomsmith', 'wrongPassword');
+
     await expect(login.flashMessage)
       .toContainText('Your password is invalid!');
   });

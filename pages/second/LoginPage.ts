@@ -18,8 +18,13 @@ export class LoginPage {
   }
 
   async navigate() {
-    await this.page.goto('/login');
-  }
+  await this.page.goto(
+    'https://the-internet.herokuapp.com/login'
+  );
+
+  await expect(this.usernameInput).toBeVisible();
+  await expect(this.passwordInput).toBeVisible();
+}
 
   async login(username: string, password: string) {
     await this.usernameInput.fill(username);
